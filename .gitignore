@@ -1,0 +1,14 @@
+.env
+node_modules
+dist
+build
+.DS_Store
+.vscode
+npm-debug.log
+yarn-error.log
+.env.local
+.env.development.local
+.env.test.local 
+.env.production.local
+.env.test
+.env.production
