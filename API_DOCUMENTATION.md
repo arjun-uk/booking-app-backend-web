@@ -40,6 +40,18 @@ curl -X POST "${VITE_API_BASE:-https://api.example.com}/bookings" \
 ---
 Notes: The app uses a thin repository (`src/data/repositories/bookingRepository.ts`) which calls `src/services/http.ts`. Swap `API_BASE` or implement mocked data in `data` to adapt to any backend.
 
+## Payments API
+
+- `POST /payments`
+  - Description: Create a payment for a booking.
+  - Body:
+    - `booking_id` (number) — ID of the booking
+    - `amount` (number) — amount in major units (e.g., 12.50)
+    - `method` (string) — e.g., `card`, `stripe`, `paypal`
+    - `details` (object) — optional payment provider details (token, etc.)
+  - Response: `200` or `201` with payment record or provider redirect info.
+
+
 # Booking App API Documentation
 
 ## Architecture Overview

@@ -6,6 +6,9 @@ import BookingFormPage from './pages/BookingFormPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import { auth } from '../services/auth'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import ToastProvider from './components/ToastProvider'
 
 export default function App() {
   const [isAuth, setIsAuth] = useState(false)
@@ -23,40 +26,22 @@ export default function App() {
   }
 
   return (
-    <div className="app-root">
-      <header className="site-header">
-        <div className="container">
-          <Link to="/" className="logo">Booking</Link>
-          <nav>
-            {isAuth ? (
-              <>
-                <Link to="/bookings">Bookings</Link>
-                <Link to="/book">Book</Link>
-                <button onClick={logout} style={{marginLeft:12}}>Logout</button>
-              </>
-            ) : (
-              <>
-                <Link to="/login">Login</Link>
-                <Link to="/register">Register</Link>
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
+    <ToastProvider>
+      <div className="app-root">
+        <Header />
 
-      <main className="container main">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/bookings" element={<BookingsPage />} />
-          <Route path="/book" element={<BookingFormPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-        </Routes>
-      </main>
+        <main className="container main">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/bookings" element={<BookingsPage />} />
+            <Route path="/book" element={<BookingFormPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Routes>
+        </main>
 
-      <footer className="site-footer">
-        <div className="container">© {new Date().getFullYear()} Booking Inc.</div>
-      </footer>
-    </div>
+        <Footer />
+      </div>
+    </ToastProvider>
   )
 }

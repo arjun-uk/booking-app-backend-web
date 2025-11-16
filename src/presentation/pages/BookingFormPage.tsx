@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { bookingRepository } from '../../data/repositories/bookingRepository'
+import { useToast } from '../components/ToastProvider'
 import { servicesRepository } from '../../data/repositories/servicesRepository'
 import { Service } from '../../domain/entities/service'
 
@@ -40,6 +41,8 @@ export default function BookingFormPage(){
     if (s && s.provider_id) setProviderId(s.provider_id)
   }, [serviceId, services])
 
+  const toast = useToast()
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus(null)
@@ -62,6 +65,7 @@ export default function BookingFormPage(){
     try {
       await bookingRepository.create(payload)
       setStatus('Booking created')
+      toast.push({ type: 'success', message: 'Booking created successfully' })
       // reset
       setServiceId(null)
       setProviderId(null)
@@ -73,6 +77,7 @@ export default function BookingFormPage(){
       const message = err?.message || String(err)
       setStatus('Error creating booking')
       setErrorDetail(message)
+      toast.push({ type: 'error', message: message })
       console.error('Create booking error:', err)
     }
   }
